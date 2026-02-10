@@ -1,0 +1,104 @@
+# Development
+node_modules/
+.npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.classpath
+.c9/
+*.launch
+.sublime-workspace
+
+# Testing
+.coverage
+.pytest_cache/
+coverage.xml
+htmlcov/
+
+# Build artifacts
+dist/
+build/
+*.tar
+*.tar.gz
+*.zip
+
+# Docker
+image.tar
+
+# Artifacts from workflows
+report_md.md
+semgrep.sarif
+trivy-sca.sarif
+trivy-image.sarif
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.envrc
+
+# Logs
+logs/
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
+._*
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+
+# Dependencies lock files (optional - uncomment if needed)
+# package-lock.json
+# yarn.lock
+
+# Compiled files
+*.o
+*.obj
+*.exe
+*.class
+*.jar
+
+# Virtual environments
+.venv
+venv/
+
+# IDE specific
+.editorconfig

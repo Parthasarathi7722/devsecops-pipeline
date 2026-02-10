@@ -1,0 +1,40 @@
+# Trivyignore Configuration
+# This file allows you to ignore known vulnerabilities that have been assessed and accepted
+# Format:
+#   <vulnerability-id>
+#   exp: <expiry-date>
+#   rego: <reason>
+
+# Example: Ignore a vulnerability with expiry date and reason
+# CVE-2021-12345
+# exp: 2025-12-31
+# rego: This vulnerability is patched in the next planned release
+
+# Example: Ignore a low-severity vulnerability
+# CVE-2022-67890
+# rego: False positive - library only used in non-vulnerable code path
+
+# Ignore specific vulnerabilities by CVE ID
+# Uncomment and modify as needed based on your security assessments
+
+# Example ignores (commented out - uncomment and adjust as needed):
+
+# CVE-2021-41091
+# exp: 2026-06-30
+# rego: Moby/Docker vulnerability - mitigated by using non-root user
+
+# CVE-2021-43565
+# exp: 2026-06-30
+# rego: OpenSSH vulnerability - not exploitable in container context
+
+# CVE-2022-24999
+# exp: 2026-09-30
+# rego: Express.js DoS - only affects specific configuration, reviewed and deemed acceptable risk
+
+# Guidelines for using this file:
+# 1. Only ignore vulnerabilities you have explicitly reviewed and assessed
+# 2. Always include an expiry date to force re-evaluation
+# 3. Document the business justification in the 'rego' field
+# 4. Keep this file updated and reviewed regularly
+# 5. Never ignore CRITICAL severity vulnerabilities without documented approval
+# 6. Consider setting temporary ignores (30-90 days) for upcoming patches

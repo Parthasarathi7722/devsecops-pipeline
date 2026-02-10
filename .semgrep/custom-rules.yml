@@ -1,0 +1,79 @@
+rules:
+  - id: hardcoded-credentials
+    pattern-either:
+      - pattern: |
+          $KEY = $VAL
+          ...
+      - pattern: |
+          password = "..."
+      - pattern: |
+          api_key = "..."
+      - pattern: |
+          secret = "..."
+    message: Potential hardcoded credentials detected
+    languages: [python, javascript, typescript, go, java]
+    severity: CRITICAL
+    metadata:
+      category: security
+      subcategory: credentials
+      references:
+        - https://owasp.org/www-community/vulnerabilities/Hardcoded_Passwords
+
+  - id: sql-injection-dynamic-query
+    pattern-either:
+      - pattern: |
+          query($INPUT)
+      - pattern: |
+          execute("SELECT * FROM users WHERE id=" + $ID)
+      - pattern: |
+          db.query("SELECT * FROM " + $TABLE)
+      - pattern-regex: |
+          query.*\+.*\$
+    message: Potential SQL injection vulnerability - use parameterized queries
+    languages: [python, javascript, typescript, java, php]
+    severity: CRITICAL
+    metadata:
+      category: security
+      subcategory: injection
+      references:
+        - https://owasp.org/www-community/attacks/SQL_Injection
+
+  - id: insecure-randomness
+    pattern-either:
+      - pattern: |
+          import random
+          ...
+          random.choice(...)
+      - pattern: |
+          Math.random()
+      - pattern: |
+          rand.Int()
+    message: Use cryptographically secure random generators instead
+    languages: [python, javascript, typescript, go, java]
+    severity: HIGH
+    metadata:
+      category: security
+      subcategory: cryptography
+      references:
+        - https://owasp.org/www-community/attacks/Insecure_Randomness
+
+  - id: missing-authentication-check
+    pattern-either:
+      - pattern: |
+          @app.route("/admin")
+          def admin():
+              ...
+      - pattern: |
+          app.post("/api/sensitive", (req, res) => {
+              ...
+          })
+      - pattern: |
+          @requires_auth = False
+    message: Endpoint may be missing authentication checks
+    languages: [python, javascript, typescript, java, php]
+    severity: HIGH
+    metadata:
+      category: security
+      subcategory: authentication
+      references:
+        - https://owasp.org/Top10/A01_2021-Broken_Authentication/

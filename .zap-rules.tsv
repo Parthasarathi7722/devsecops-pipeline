@@ -1,0 +1,64 @@
+# OWASP ZAP Rules Configuration
+# Format: RuleID	RuleName	NewAction
+# NewAction: PASS (allow), WARN (warning), FAIL (fail pipeline)
+
+# Critical Security Issues - FAIL
+10010	Content Security Policy (CSP) Header Missing	FAIL
+10011	HTTP Response Splitting	FAIL
+10015	Re-DoS	FAIL
+10016	Potential XPath Injection	FAIL
+10017	XXE Injection	FAIL
+10020	Remote Code Execution	FAIL
+10021	Command Injection	FAIL
+10023	Path Traversal	FAIL
+10025	File Inclusion	FAIL
+10026	Improper Neutralization of Input During Web Page Generation	FAIL
+10027	Information Disclosure - Suspicious Comments	FAIL
+10028	Open Redirect	FAIL
+10029	Cookie without Secure Flag	FAIL
+10030	Cookie without HttpOnly Flag	FAIL
+10031	Application Error Disclosure	FAIL
+10032	Viewstate Decryption Enabled	FAIL
+10033	Missing Security Headers	FAIL
+10034	Cross-Site Scripting (Reflected)	FAIL
+10035	Cross-Site Scripting (Stored)	FAIL
+10036	Cross-Site Scripting (DOM)	FAIL
+10037	SQL Injection	FAIL
+10038	SQL Injection (Time-based)	FAIL
+10039	SQL Injection (Boolean-based)	FAIL
+10040	LDAP Injection	FAIL
+10041	NoSQL Injection	FAIL
+10042	Cross-Site Request Forgery	FAIL
+10043	Missing Authentication	FAIL
+10044	Username Enumeration	FAIL
+10045	Password Autocomplete	FAIL
+10046	Session Fixation	FAIL
+10047	Session ID in URL	FAIL
+10048	Weak Cryptography	FAIL
+10049	Insecure Direct Object References	FAIL
+10050	Broken Access Control	FAIL
+
+# High Priority Issues - WARN
+10052	X-Frame-Options Header Missing	WARN
+10053	X-Content-Type-Options Header Missing	WARN
+10054	X-XSS-Protection Header Missing	WARN
+10055	Insecure HTTP Method	WARN
+10056	Incomplete or No Cache-control Header Set	WARN
+10057	Referrer Policy Missing or Permissive	WARN
+10058	Missing HSTS Header	WARN
+10059	Missing Permissions-Policy Header	WARN
+
+# Medium Priority Issues - WARN
+10060	Information Disclosure - Debug Comments	WARN
+10061	Excessive Use of GET in Forms	WARN
+10062	User Controllable HTML Element Attributes	WARN
+10063	Unvalidated Redirect	WARN
+10064	Weak SSL/TLS Configuration	WARN
+10065	Deprecated Protocol	WARN
+
+# Low Priority Issues - PASS or WARN
+10066	Information Disclosure - Error Pages	WARN
+10067	Missing Encoding	PASS
+10068	Server Header Disclosure	WARN
+10069	Weak Cipher Suites	WARN
+10070	Content Type Mismatch	WARN

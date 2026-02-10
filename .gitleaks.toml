@@ -1,0 +1,77 @@
+# Gitleaks Configuration
+# This configuration defines patterns to detect secrets and credentials in code
+
+title = "devsecops-pipeline Gitleaks Config"
+
+# Maximum content length to scan
+[extend]
+useDefault = true
+
+# Rules for detecting secrets
+[[rules]]
+id = "aws-access-key"
+description = "AWS Access Key"
+regex = '''(?i)aws_access_key_id\s*=\s*[A-Za-z0-9/+=]+'''
+keywords = ["aws_access_key"]
+entropy = 3.0
+
+[[rules]]
+id = "aws-secret-key"
+description = "AWS Secret Key"
+regex = '''(?i)aws_secret_access_key\s*=\s*[A-Za-z0-9/+=]+'''
+keywords = ["aws_secret"]
+entropy = 3.0
+
+[[rules]]
+id = "database-uri"
+description = "Database Connection String"
+regex = '''(?i)(postgres|mongodb|mysql)://[^\s]+:[^\s]+@[^\s]+'''
+keywords = ["password", "uri", "connection"]
+
+[[rules]]
+id = "private-key"
+description = "Private Key Files"
+regex = '''-----BEGIN (RSA|DSA|EC|PGP|OPENSSH) PRIVATE KEY-----'''
+keywords = ["private", "key"]
+
+[[rules]]
+id = "slack-token"
+description = "Slack Token"
+regex = '''xox[a-zA-Z]-[a-zA-Z0-9]{10,13}'''
+keywords = ["slack"]
+
+[[rules]]
+id = "github-token"
+description = "GitHub Personal Access Token"
+regex = '''ghp_[0-9a-zA-Z]{36}'''
+keywords = ["github"]
+
+[[rules]]
+id = "docker-auth"
+description = "Docker Registry Auth"
+regex = '''docker run.*-e\s+REGISTRY_AUTH'''
+keywords = ["docker", "auth"]
+
+# Allowlist for test fixtures and examples
+[allowlist]
+description = "Allowlist for test fixtures and sample data"
+paths = [
+  "(?i).*test.*",
+  "(?i).*fixture.*",
+  "(?i).*example.*",
+  "(?i).*sample.*",
+  "(?i).*\\.md$",
+  "(?i).*README.*"
+]
+commits = [
+  # Add commit hashes of intentional commits to skip
+]
+
+# Additional settings
+[source]
+inclusions = [
+  "(?i)(\\.git|\\.gitleaks|\\.gitignore)"
+]
+max_depth = 999999
+max_target_mb = 2048
+timeout = 30
