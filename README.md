@@ -404,23 +404,26 @@ Week 5:  All gates = block         (full enforcement)
 | ZAP HIGH | **Block** | **Block** | Runtime-exploitable vulnerabilities |
 | ZAP MEDIUM | Warn | Warn | Track in weekly review |
 
-### Enforcing Gates via Branch Protection (Required Reviewers)
+### Enforcing Gates via Rulesets (Required Status Checks)
 
-The pipeline alone doesn't prevent force-merging. To make gates truly mandatory, configure **GitHub Branch Protection Rules**:
+The pipeline alone doesn't prevent force-merging. To make gates truly mandatory, configure **GitHub Rulesets**:
 
-1. Go to **Settings → Branches → Add branch protection rule**
-2. Set **Branch name pattern**: `main`
-3. Enable the following:
+1. Go to **Settings → Rules → Rulesets → New ruleset → New branch ruleset**
+2. Set **Ruleset name**: `Security Gates`
+3. Set **Enforcement status**: `Evaluate` (to test without blocking) → switch to `Active` when confident
+4. **Target branches**: Add `main`
+5. Enable the following **Branch rules**:
 
 | Setting | Value | Why |
 |---------|-------|-----|
-| **Require a pull request before merging** | ✅ | No direct pushes to main |
-| **Required approving reviews** | 1 or 2 | Decision maker must approve |
+| **Require a pull request before merging** | Min. 1 approval | No direct pushes to main |
 | **Dismiss stale pull request approvals** | ✅ | New pushes require re-approval |
-| **Require status checks to pass** | ✅ | Pipeline must pass before merge |
-| **Status checks that are required** | `1: Secrets (Gitleaks)`, `2: SAST (Semgrep)`, `3: SCA (Trivy)`, `5: Container Scan (Trivy)`, `6: DAST (OWASP ZAP)` | Select the jobs that must pass |
+| **Require status checks to pass** | `1: Secrets (Gitleaks)`, `2: SAST (Semgrep)`, `3: SCA (Trivy)`, `5: Container Scan (Trivy)`, `6: DAST (OWASP ZAP)` | Pipeline must pass before merge |
 | **Require branches to be up to date** | ✅ | Prevents stale branch merges |
+| **Block force pushes** | ✅ | Protect branch history |
 | **Do not allow bypassing** | ✅ | Even admins can't skip |
+
+> **Note:** GitHub's Rulesets (Settings → Rules) replace the older Branch Protection Rules (Settings → Branches). Rulesets support `Evaluate` mode for safe testing, multiple rules per branch, code scanning alert blocking, and org-wide policies. Use Rulesets for new setups.
 
 This means: **no code reaches main without passing all security gates AND getting human approval.**
 

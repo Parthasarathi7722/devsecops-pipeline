@@ -129,7 +129,7 @@ jobs:
 
       # Step 1: Generate SARIF report (always uploads)
       - name: Run Trivy SCA (report)
-        uses: aquasecurity/trivy-action@v0.33.1
+        uses: aquasecurity/trivy-action@0.33.1
         with:
           scan-type: fs
           scan-ref: '.'
@@ -148,7 +148,7 @@ jobs:
       # Step 2: Enforce gate (separate run with exit-code)
       - name: Enforce gate
         if: env.TRIVY_SCA_GATE == 'block'
-        uses: aquasecurity/trivy-action@v0.33.1
+        uses: aquasecurity/trivy-action@0.33.1
         with:
           scan-type: fs
           scan-ref: '.'
@@ -218,7 +218,7 @@ jobs:
   #
   #     # Step 1: Generate SARIF report
   #     - name: Run Trivy image scan (report)
-  #       uses: aquasecurity/trivy-action@v0.33.1
+  #       uses: aquasecurity/trivy-action@0.33.1
   #       with:
   #         image-ref: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
   #         format: sarif
@@ -236,7 +236,7 @@ jobs:
   #     # Step 2: Enforce gate
   #     - name: Enforce gate
   #       if: env.TRIVY_IMAGE_GATE == 'block'
-  #       uses: aquasecurity/trivy-action@v0.33.1
+  #       uses: aquasecurity/trivy-action@0.33.1
   #       with:
   #         image-ref: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
   #         severity: ${{ env.TRIVY_SEVERITY }}
